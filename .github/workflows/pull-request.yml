@@ -28,6 +28,18 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Echo message
+        shell: bash
+        run: |
+          echo "Running the github check"
+          echo "$HOME"
+          echo "$NPM_TOKEN" | cut -c 1-4
+          echo "$AZURE_CREDENTIALS" | cut -c 1-4
+          echo "$GITHUB_TOKEN" | cut -c 1-4
+          echo "$GIT_AUTHOR_NAME" | cut -c 1-4
+          echo "$REGISTRY_PASSWORD" | cut -c 1-4
+          echo "$DOCKER_REGISTRY" | cut -c 1-4
+
       - name: Install Azure CLI
         shell: bash
         run: |
